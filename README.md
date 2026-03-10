@@ -1,178 +1,265 @@
-Olist E-Commerce – Business & Operations Data Science
+# Olist E-Commerce – Delivery Delay & Customer Satisfaction Analysis
 
-*** Executive Summary ***
+![Project Preview](outputs/01_Delivery_Delay_vs_Customer_Review_Score.png)
 
-This project investigates the operational drivers of customer dissatisfaction in an e-commerce platform, with a strong focus on delivery performance and its predictability.
-Using the Brazilian E-Commerce Public Dataset by Olist, the analysis:
-- Quantifies the operational impact of delivery delays
-- Identifies regional and product-level risk patterns
-- Evaluates whether negative customer experiences can be anticipated using order-level information
+![Dataset](https://img.shields.io/badge/Dataset-Olist%20Brazilian%20Ecommerce-blue)
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange)
 
-An interpretable machine learning model is developed as a decision-support tool.
-The final analysis goes one step further by diagnosing the structural limits of predictability given the available data.
+---
 
+# Project Overview
 
-*** Business Problem ***
+This project analyzes operational drivers of customer dissatisfaction in an e-commerce platform using the Brazilian E-Commerce Public Dataset by Olist.
 
-Customer dissatisfaction in e-commerce is often driven by operational issues such as delivery delays.
-However, these drivers are rarely:
-- Quantified rigorously
-- Prioritized operationally
-- Evaluated in terms of predictive feasibility
+The analysis focuses on one key operational question:
 
-Core Questions
-1. How strongly do delivery delays impact customer dissatisfaction?
-2. Which regions and product categories represent structural operational risk?
-3. Can negative customer experiences be reliably predicted using upstream order data?
+**To what extent are negative customer experiences driven by delivery delays, and can they be predicted using information available at order time?**
 
+The project combines business analysis, exploratory data analysis, and predictive modeling to evaluate both the **operational impact** and the **predictive feasibility** of anticipating negative customer experiences.
 
-*** Dataset ***
+The final conclusion highlights an important data science insight:
 
-Brazilian E-Commerce Public Dataset by Olist (Kaggle)
-The dataset covers the full e-commerce lifecycle:
-- Orders lifecycle and timestamps
-- Delivery performance
-- Customer reviews and satisfaction
-- Product, payment, and regional information
+**the main limitation is not algorithmic performance, but missing operational information in the dataset.**
 
-/!\ Important: The dataset does not contain operational logistics variables such as carrier-level reliability, warehouse backlog, or routing congestion.
+---
 
+# Key Results
 
-*** Project Structure (3 Notebooks) ***
+- Delivery delays are strongly associated with low customer review scores  
+- Several Brazilian states exhibit structurally higher late-delivery rates  
+- Certain product categories show persistent logistics risk  
+- A predictive model built using order-time information shows limited predictive performance  
+- The primary limitation is informational: key logistics variables are missing from the dataset  
 
-This project is structured as a progressive end-to-end analysis.
+---
 
-01_business_problem_and_data.ipynb
-Purpose: Business framing and data understanding.
+# Repository Highlights
 
-Content:
-. Definition of the operational problem
-. Construction of the target variable
-. Data cleaning and merging
-. Schema analysis
-. Initial descriptive statistics
-This notebook establishes the analytical foundation and clarifies operational stakes.
+- Business-oriented operational analysis of delivery performance  
+- Identification of regional and product-category logistics risk  
+- Interpretable machine learning model for predicting negative customer experiences  
+- Business-oriented threshold optimization  
+- Diagnostic of predictive limitations due to missing operational data  
 
-02_ops_analysis_and_insights.ipynb
-Purpose: Business-oriented exploratory and operational analysis.
+---
 
-Key analyses:
-Delivery Performance
-- Late delivery rate
-- Average and median delay
-- Regional disparities
-- Product category disparities
-Customer Satisfaction
-- Review score distribution
-- Impact of delivery delays on review scores
-- Identification of critical delay thresholds
-Regional & Category Risk
-- High-risk states
-- Region × product category combinations
-- Concentration of operational risk
-This notebook translates raw data into operational insights and actionable business signals.
+# Business Problem
 
-03_data_science_extension.ipynb
-Purpose: Predictive modeling and structural diagnosis.
+Customer dissatisfaction in e-commerce is frequently linked to operational failures, particularly **late deliveries**.
 
-Objective
-Predict negative customer experiences (review score ≤ 2).
-Methodology
-- Analytical dataset construction
-- One-Hot Encoding of categorical variables
-- Log transformation of skewed monetary features
-- Feature scaling
-- Train / test split
-- Logistic Regression (class-balanced)
-- Threshold optimization aligned with business objectives
-Evaluation
-- Precision–Recall analysis (preferred under class imbalance)
-- Confusion matrix at optimized threshold
-- Probability distribution analysis
-- Coefficient interpretation
-- SHAP analysis
+However, these operational drivers are rarely:
 
+- quantified rigorously  
+- analyzed across regions and product categories  
+- evaluated in terms of predictive feasibility  
 
-*** Key Findings ***
+This project investigates three key questions:
 
-1/ Operational Insight
--Delivery delays are the strongest observable driver of negative reviews
--Delays beyond a critical threshold sharply increase dissatisfaction
--Certain states and product categories consistently underperform
--A small subset of orders represents disproportionate operational risk
+1. **How strongly do delivery delays impact customer satisfaction?**  
+2. **Which regions and product categories show structural operational risk?**  
+3. **Can negative customer experiences be predicted using only upstream order data?**
 
-2/ Predictive Performance
-Despite careful preprocessing and threshold optimization:
-- Precision–Recall performance remains modest
-- Strong overlap exists between predicted probabilities of positive and negative experiences
-- No threshold achieves both strong recall and acceptable precision
-This indicates weak class separability.
+---
 
-3/ Feature-Level Diagnosis
-Coefficient inspection and SHAP analysis reveal:
-- Moderate localized effects
-- No dominant global predictor
-- Most SHAP contributions centered around zero with small magnitude
-The model captures fragmented micro-effects rather than structural drivers.
+# Dataset
 
+Source: Brazilian E-Commerce Public Dataset by Olist (Kaggle)
 
-*** Core Insight ***
+The dataset captures the full lifecycle of e-commerce orders:
 
-The limitation is not algorithmic. It is informational.
+- order lifecycle and timestamps  
+- delivery performance  
+- customer reviews and satisfaction  
+- product categories  
+- payments and order values  
+- geographic information  
 
-Negative customer experiences — particularly those driven by delivery delays — appear to depend heavily on downstream operational dynamics not present in the dataset, such as:
-- Carrier-level variability
-- Warehouse processing delays
-- Logistics congestion
-- Route-level inefficiencies
-Order-level attributes alone are insufficient to reliably anticipate dissatisfaction.
+⚠️ Important limitation:
 
+The dataset **does not include operational logistics variables**, such as:
 
-*** Business & Operations Recommendations ***
+- carrier-level reliability  
+- warehouse backlog  
+- routing congestion  
+- real-time shipment tracking  
 
-From an operational perspective:
-	Prioritize logistics improvements in structurally high-risk regions
-	Monitor orders approaching critical delay thresholds
-	Implement targeted SLAs for high-impact product categories
-	Incorporate carrier and warehouse performance metrics into analytics pipelines
+This limitation plays a central role in the final conclusions.
 
-From a data strategy perspective:
-	Enrich datasets with operational variables
-	Integrate logistics performance KPIs
-	Leverage real-time tracking signals
+---
 
+# Visual Insights
 
-*** Limitations ***
+## Delivery Delay vs Customer Satisfaction
 
-Review data may be biased toward extreme experiences
-Revenue impact approximated using payment values
-Downstream operational factors are not observable
-Predictive ceiling constrained by feature space limitations
+![Delivery Delay vs Review Score](outputs/01_Delivery_Delay_vs_Customer_Review_Score.png)
 
+Delivery delays show a strong relationship with customer dissatisfaction.  
+Orders arriving late are significantly more likely to receive lower review scores, highlighting the operational importance of delivery reliability.
 
-*** Tech Stack ***
+---
 
-Python
-pandas
-numpy
-scikit-learn
-matplotlib
-SHAP
+## Regional Delivery Risk
 
+![Late Delivery by State](outputs/02_States_with_Highest_Share_of_Late_Deliveries.png)
 
-*** Positioning ***
+Delivery reliability varies significantly across Brazilian states.  
+Some regions exhibit structurally higher rates of late deliveries, suggesting persistent logistical challenges.
 
-This project reflects the role of a Data Scientist embedded in business and operations teams, focusing on:
-- Translating operational problems into analytical frameworks
-- Delivering interpretable, decision-oriented insights
-- Evaluating predictive feasibility rather than blindly optimizing metrics
-- Diagnosing structural data limitations
-It demonstrates the ability to move from business framing to modeling, and ultimately to strategic data recommendations.
+---
 
+## Product Category Risk
 
-*** Final Takeaway ***
+![Late Delivery by Category](outputs/03_Product_Categories_with_Highest_Share_of_Late_Deliveries.png)
 
-Predictive modeling is not only about improving AUC.
-It is about understanding whether the available data makes the problem solvable.
-In this case, operational insight is strong — but predictive power is structurally constrained by missing logistics variables.
-Recognizing that distinction is a key data science skill.
+Certain product categories are consistently more exposed to delivery delays, potentially due to supply chain complexity or shipping constraints.
+
+---
+
+## Business Cost vs Decision Threshold
+
+![Business Cost vs Threshold](outputs/04_Business_Cost_vs_Decision_Threshold.png)
+
+Instead of optimizing standard metrics like accuracy, the model threshold is selected by minimizing **expected business cost**.  
+This reflects a practical data science approach focused on operational decision-making.
+
+---
+
+## Probability Distribution Analysis
+
+![Probability Distribution](outputs/05_Probability_Distribution.png)
+
+Predicted probability distributions for satisfied and dissatisfied customers show **significant overlap**, indicating weak class separability.
+
+This suggests that the available order-level features contain limited predictive signal.
+
+---
+
+# Predictive Modeling
+
+The project extends the operational analysis with a predictive modeling exercise.
+
+**Objective**
+
+Predict negative customer experiences defined as:
+```
+review_score ≤ 2
+```
+using only information available **at order time**.
+
+---
+
+## Modeling Pipeline
+
+- analytical dataset construction  
+- feature engineering  
+- one-hot encoding for categorical variables  
+- log transformation of skewed monetary variables  
+- feature scaling  
+- train/test split  
+- logistic regression (class-balanced)  
+- threshold optimization aligned with business cost  
+
+Evaluation focuses on **Precision–Recall**, which is more appropriate under class imbalance.
+
+---
+
+# Core Insight
+
+The primary limitation of the predictive model is **informational rather than algorithmic**.
+
+Negative customer experiences — particularly those driven by delivery delays — appear to depend heavily on **downstream operational dynamics** not present in the dataset, including:
+
+- carrier performance variability  
+- warehouse processing delays  
+- logistics congestion  
+- route-level inefficiencies  
+
+As a result, **order-level attributes alone are insufficient to reliably anticipate dissatisfaction**.
+
+---
+
+# Business Recommendations
+
+### Operational Strategy
+
+- prioritize logistics improvements in structurally high-risk regions  
+- monitor orders approaching critical delay thresholds  
+- implement targeted SLAs for high-risk product categories  
+
+### Data Strategy
+
+To unlock stronger predictive capabilities, organizations should enrich datasets with:
+
+- carrier performance metrics  
+- warehouse processing KPIs  
+- logistics routing data  
+- real-time shipment tracking signals  
+
+---
+
+# Project Structure
+
+```
+project-root
+│
+├── notebooks
+│ ├── 01_business_problem_and_data.ipynb
+│ ├── 02_ops_analysis_and_insights.ipynb
+│ └── 03_data_science_extension.ipynb
+│
+├── scripts
+│ └── helper scripts used for data preparation and analysis
+│
+├── sql
+│ └── SQL queries used for data exploration and dataset preparation
+│
+├── outputs
+│ ├── 01_Delivery_Delay_vs_Customer_Review_Score.png
+│ ├── 02_States_with_Highest_Share_of_Late_Deliveries.png
+│ ├── 03_Product_Categories_with_Highest_Share_of_Late_Deliveries.png
+│ ├── 04_Business_Cost_vs_Decision_Threshold.png
+│ └── 05_Probability_Distribution.png
+│
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+---
+
+# Tech Stack
+
+Python  
+pandas  
+numpy  
+scikit-learn  
+matplotlib  
+SHAP  
+
+---
+
+# Positioning
+
+This project illustrates the role of a **Data Scientist embedded in business and operations teams**, focusing on:
+
+- translating operational problems into analytical frameworks  
+- extracting decision-oriented insights from complex data  
+- building interpretable predictive models  
+- diagnosing structural limitations in available data  
+
+---
+
+# Final Takeaway
+
+Predictive modeling is not only about improving metrics.
+
+A key data science skill is determining **whether the available data actually makes the problem solvable**.
+
+In this case:
+
+- operational insights are strong  
+- predictive power remains limited due to missing logistics variables  
+
+Recognizing this distinction is essential for building **useful, decision-oriented data science solutions**.
+
